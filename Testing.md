@@ -18,6 +18,12 @@ All tests should run on Travis CI via `pytest`: https://travis-ci.org/internetar
 ### Running tests locally
 The current [Open Library Docker development environment](https://github.com/internetarchive/openlibrary/tree/master/docker) can be used by developers to run tests locally in a representative environment using the `oldev` container, from the root directory of your `infogami` repo:
 
+Infogami unit tests:
+
     docker run --rm -tv $PWD:/openlibrary/infogami -w /openlibrary/infogami oldev pytest
+
+OR for all of the tests:
+
+    docker run --rm -tv $PWD:/openlibrary/vendor/infogami -w /openlibrary/vendor/infogami oldev pytest
 
 This requires the Open Library `oldev` image to have been built following the [instructions](https://github.com/internetarchive/openlibrary/blob/master/docker/README.md). This method is targeted toward current Open Library developers and guarantees a compatible environment to support our Open Library production deployment. We are not targeting independent Infogami instances with our current efforts. 
