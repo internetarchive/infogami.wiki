@@ -11,10 +11,9 @@ Existing tests are located in the following locations:
 * js tests -- don't appear to be any. [TODO readme note to 'add'? js test suite](https://github.com/internetarchive/infogami/tree/master/infogami/core/files/js/repetition).
 * Test script? https://github.com/internetarchive/infogami/blob/master/scripts/test
 
-We want to run tests using `pytest`, so there will be some (minor) work updating the existing tests from the original test frameworks.
-
 ### Pytest
-We want all current tests to run on Travis CI via `pytest`: https://travis-ci.org/internetarchive/infogami/
+We want to run tests using `pytest`, so there will be some (minor) work updating the existing tests from the original test frameworks.
+All tests should run on Travis CI via `pytest`: https://travis-ci.org/internetarchive/infogami/
 
 ### Running tests locally
 The current [Open Library Docker development environment](https://github.com/internetarchive/openlibrary/tree/master/docker) can be used by developers to run tests locally in a representative environment using the `oldev` container, from the root directory of your `infogami` repo:
