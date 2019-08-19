@@ -26,4 +26,14 @@ OR for all of the tests:
 
     docker run --rm -tv $PWD:/openlibrary/vendor/infogami -w /openlibrary/vendor/infogami oldev pytest
 
-This requires the Open Library `oldev` image to have been built following the [instructions](https://github.com/internetarchive/openlibrary/blob/master/docker/README.md). This method is targeted toward current Open Library developers and guarantees a compatible environment to support our Open Library production deployment. We are not targeting independent Infogami instances with our current efforts. 
+This requires the Open Library `oldev` image to have been built following the [instructions](https://github.com/internetarchive/openlibrary/blob/master/docker/README.md). This method is targeted toward current Open Library developers and guarantees a compatible environment to support our Open Library production deployment. We are not targeting independent Infogami instances with our current efforts.
+
+### DB tests
+## Create db to run tests in the OL dev environment:
+```
+su postgres -c "psql -c 'create database infobase_test;' -U postgres"
+export USER=postgres
+```
+There seems to be a problem locally with the postgres user expecting to have a blank pw.
+
+`pytest tests` fails with `E       OperationalError: FATAL:  Peer authentication failed for user "postgres"`
